@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Квіти Перемоги | Головна</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <a href="index.html" class="logo">Квіти <span>Перемоги</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Головна</a></li>
+            <li><a href="flowers.html">Про квіти</a></li>
+            <li><a href="gallery.html">Галерея</a></li>
+            <li><a href="kaleidoscope.html">Калейдоскоп</a></li>
+        </ul>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <img src="assets/images/sunflower.jpg" alt="Hero Background" class="hero-bg">
+        <div class="hero-content">
+            <h1 class="animate">Квіти<br>Перемоги</h1>
+            <p class="animate" style="animation-delay: 0.2s;">«Квіти розквітають після дощу — як Україна після бурі.»
+            </p>
+            <div class="hero-btns animate" style="animation-delay: 0.4s;">
+                <a href="flowers.html" class="btn primary">Дослідити символи</a>
+                <a href="kaleidoscope.html" class="btn secondary">Створити свою квітку</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="intro-section">
+            <div class="container">
+                <div class="intro-content animate">
+                    <h2 class="section-title">Сила української природи</h2>
+                    <p class="section-subtitle">Кожна квітка — це історія нашої незламності, краси та віри у майбутнє.
+                        Від золотих полів соняшників до червоних маків пам'яті.</p>
+                </div>
+
+                <div class="grid">
+                    <div class="card animate" onclick="location.href='flowers.html#sunflower'">
+                        <div class="card-img-wrapper">
+                            <img src="assets/images/sunflower_thumb.jpg" alt="Соняшник">
+                        </div>
+                        <div class="card-content">
+                            <span class="card-tag">Енергія</span>
+                            <h3>Соняшник</h3>
+                            <p>Символ вірності, сонця та незламної віри у світле майбутнє.</p>
+                        </div>
+                    </div>
+
+                    <div class="card animate" style="animation-delay: 0.1s;"
+                        onclick="location.href='flowers.html#poppy'">
+                        <div class="card-img-wrapper">
+                            <img src="assets/images/poppy_thumb.jpg" alt="Мак">
+                        </div>
+                        <div class="card-content">
+                            <span class="card-tag">Пам'ять</span>
+                            <h3>Мак</h3>
+                            <p>Квітка пам'яті про героїв та оберіг, що квітне на полях битв.</p>
+                        </div>
+                    </div>
+
+                    <div class="card animate" style="animation-delay: 0.2s;"
+                        onclick="location.href='flowers.html#cornflower'">
+                        <div class="card-img-wrapper">
+                            <img src="assets/images/cornflower_thumb.jpg" alt="Волошка">
+                        </div>
+                        <div class="card-content">
+                            <span class="card-tag">Чистота</span>
+                            <h3>Волошка</h3>
+                            <p>Символ ніжності, святості та небесної чистоти української душі.</p>
+                        </div>
+                    </div>
+
+                    <div class="card animate" style="animation-delay: 0.3s;"
+                        onclick="location.href='flowers.html#viburnum'">
+                        <div class="card-img-wrapper">
+                            <img src="assets/images/gallery1.jpg" alt="Калина">
+                        </div>
+                        <div class="card-content">
+                            <span class="card-tag">Рід</span>
+                            <h3>Калина</h3>
+                            <p>Символ України, неперервності життя та материнської любові.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="interactive-teaser">
+            <div class="teaser-card animate">
+                <div class="teaser-text">
+                    <h2>Створіть свій символ</h2>
+                    <p>Торкніться нашої культури через інтерактивний калейдоскоп. Створюйте унікальні візерунки та
+                        діліться красою.</p>
+                    <a href="kaleidoscope.html" class="btn primary">До калейдоскопа</a>
+                </div>
+                <div class="teaser-visual">
+                    <!-- Space for abstract pattern or icon -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Квіти <span>Перемоги</span></div>
+            <p class="footer-quote">«Де ростуть квіти, там є надія.»</p>
+            <div class="footer-info">
+                <p>© 2026. Конкурсний проект.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="accessibility.js"></script>
+    <script src="script.js"></script>
+    <style>
+        .hero-tag {
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 15px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn.primary {
+            background: var(--primary-yellow);
+            color: var(--text-dark);
+        }
+
+        .btn.secondary {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .intro-section {
+            padding-top: 10rem;
+        }
+
+        .section-subtitle {
+            max-width: 700px;
+            margin: 0 auto 5rem;
+            font-size: 1.25rem;
+            color: #666;
+            text-align: center;
+        }
+
+        .card-tag {
+            background: #f0f4f8;
+            color: var(--primary-blue);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .interactive-teaser {
+            padding: 10rem 8%;
+        }
+
+        .teaser-card {
+            background: var(--primary-blue);
+            color: white;
+            padding: 6rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 50px 100px rgba(0, 48, 135, 0.2);
+        }
+
+        .teaser-text {
+            position: relative;
+            z-index: 10;
+            max-width: 500px;
+        }
+
+        .teaser-text h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+
+        .teaser-text p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+        }
+
+        .footer-quote {
+            font-style: italic;
+            margin: 2rem 0;
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .footer-info {
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            opacity: 0.5;
+        }
+    </style>
+</body>
+
+</html>

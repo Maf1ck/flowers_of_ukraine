@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея | Квіти Перемоги</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <a href="index.html" class="logo">Квіти <span>Перемоги</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="flowers.html">Про квіти</a></li>
+            <li><a href="gallery.html" class="active">Галерея</a></li>
+            <li><a href="kaleidoscope.html">Калейдоскоп</a></li>
+        </ul>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <main>
+        <header class="page-header" style="margin-top: 120px;">
+            <p class="tag animate">Натхнення в деталях</p>
+            <h1 class="section-title animate">Мальовнича Україна</h1>
+        </header>
+
+        <section class="gallery-hero">
+            <div class="slider-wrapper animate">
+                <div class="slider" id="mainSlider">
+                    <div class="slide active">
+                        <img src="assets/images/cornflower.jpg" alt="Aerial Field">
+                        <div class="slide-overlay">
+                            <span class="slide-tag">Горизонт</span>
+                            <h3>Поля свободи</h3>
+                            <p>Безкраї простори, де народжується надія.</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="assets/images/gallery1.jpg" alt="Flower Wreath">
+                        <div class="slide-overlay">
+                            <span class="slide-tag">Традиції</span>
+                            <h3>Вінок єднання</h3>
+                            <p>Кожна квітка вплетена з любов'ю та вірою.</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="assets/images/sunflower.jpg" alt="Sunflower Close">
+                        <div class="slide-overlay">
+                            <span class="slide-tag">Світло</span>
+                            <h3>Золото сонця</h3>
+                            <p>Ми завжди повертаємось до світла.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <div class="slider-dots" id="dots"></div>
+                    <div class="slider-btns">
+                        <button class="nav-btn prev" onclick="changeSlide(-1)">←</button>
+                        <button class="nav-btn next" onclick="changeSlide(1)">→</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery-grid-section">
+            <div class="container">
+                <div class="grid">
+                    <div class="gallery-item animate">
+                        <img src="assets/images/poppy.jpg" alt="Poppy">
+                        <div class="item-info"><span>Пам'ять</span></div>
+                    </div>
+                    <div class="gallery-item animate" style="animation-delay: 0.1s;">
+                        <img src="assets/images/cornflower.jpg" alt="Cornflower">
+                        <div class="item-info"><span>Чистота</span></div>
+                    </div>
+                    <div class="gallery-item animate" style="animation-delay: 0.2s;">
+                        <img src="assets/images/sunflower_thumb.jpg" alt="Sunflower">
+                        <div class="item-info"><span>Сила</span></div>
+                    </div>
+                    <div class="gallery-item animate" style="animation-delay: 0.3s;">
+                        <img src="assets/images/gallery1.jpg" alt="Wreath Detail">
+                        <div class="item-info"><span>Рід</span></div>
+                    </div>
+                    <div class="gallery-item animate" style="animation-delay: 0.5s;">
+                        <img src="assets/images/poppy_thumb.jpg" alt="Poppy Bloom">
+                        <div class="item-info"><span>Надія</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">© 2026. Конкурсний проект.</p>
+        </div>
+    </footer>
+
+    <script src="accessibility.js"></script>
+
+    <style>
+        .page-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .tag {
+            color: var(--primary-blue);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-hero {
+            padding: 0 8% 10rem;
+        }
+
+        .slider-wrapper {
+            position: relative;
+            max-width: 1400px;
+            margin: 0 auto;
+            border-radius: 50px;
+            overflow: hidden;
+            height: 750px;
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.15);
+        }
+
+        .slider {
+            display: flex;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        .slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 6rem;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            color: white;
+            pointer-events: none;
+        }
+
+        .slide-tag {
+            color: var(--primary-yellow);
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .slide-overlay h3 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+
+        .slide-overlay p {
+            font-size: 1.4rem;
+            opacity: 0.7;
+        }
+
+        .slider-controls {
+            position: absolute;
+            bottom: 6rem;
+            right: 6rem;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            z-index: 100;
+        }
+
+        .slider-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-yellow);
+            color: var(--text-dark);
+            transform: scale(1.1);
+        }
+
+        .gallery-grid-section {
+            background: #fdfdfd;
+            padding: 10rem 8%;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 500px;
+            border-radius: 30px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .item-info {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 48, 135, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        .gallery-item:hover .item-info {
+            opacity: 1;
+        }
+
+        .item-info span {
+            color: white;
+            border: 2px solid white;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 900px) {
+            .slider-wrapper {
+                height: 500px;
+            }
+
+            .slide-overlay {
+                padding: 3rem;
+            }
+
+            .slide-overlay h3 {
+                font-size: 2.5rem;
+            }
+
+            .slider-controls {
+                right: 2rem;
+                bottom: 2rem;
+            }
+
+            .gallery-item {
+                height: 300px;
+            }
+        }
+    </style>
+
+    <script>
+        let index = 0;
+        const slider = document.getElementById('mainSlider');
+        const slides = document.querySelectorAll('.slide');
+        function changeSlide(n) {
+            index += n;
+            if (index >= slides.length) index = 0;
+            if (index < 0) index = slides.length - 1;
+            slider.style.transform = `translateX(-${index * 100}%)`;
+        }
+        // Auto slide
+        setInterval(() => changeSlide(1), 6000);
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

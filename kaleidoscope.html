@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калейдоскоп | Квіти Перемоги</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <a href="index.html" class="logo">Квіти <span>Перемоги</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="flowers.html">Зміст</a></li>
+            <li><a href="gallery.html">Галерея</a></li>
+            <li><a href="kaleidoscope.html" class="active">Калейдоскоп</a></li>
+        </ul>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <main class="kaleidoscope-page">
+        <div class="k-container animate">
+            <div class="k-controls">
+                <h2>Квітковий Калейдоскоп</h2>
+                <p>Торкніться творчості: створюйте власні візерунки натхнення для вільної України.</p>
+
+                <div class="k-group">
+                    <label>Колір пелюсток</label>
+                    <input type="color" id="petalColor" value="#003087">
+                </div>
+                <div class="k-group">
+                    <label>Колір основи</label>
+                    <input type="color" id="centerColor" value="#FFD200">
+                </div>
+                <div class="k-group">
+                    <label>Кількість пелюсток: <span id="numVal">12</span></label>
+                    <input type="range" id="petalCount" min="4" max="36" value="12">
+                </div>
+
+                <div class="k-actions">
+                    <button class="k-btn primary" onclick="randomize()">Випадково</button>
+                    <button class="k-btn" onclick="location.reload()">Скинути</button>
+                </div>
+            </div>
+
+            <div class="k-canvas">
+                <div class="canvas-wrap">
+                    <svg id="flowerSvg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+                        <defs>
+                            <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+                                <feOffset dx="0" dy="4" />
+                                <feComponentTransfer>
+                                    <feFuncA type="linear" slope="0.4" />
+                                </feComponentTransfer>
+                                <feMerge>
+                                    <feMergeNode />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <g id="petalsG" filter="url(#shadow)"></g>
+                        <circle id="flowerCenter" cx="200" cy="200" r="35" fill="#FFD200" filter="url(#shadow)" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        .kaleidoscope-page {
+            margin-top: 70px;
+            background: #fdfdfd;
+            min-height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 5%;
+        }
+
+        .k-container {
+            background: white;
+            padding: 5rem;
+            border-radius: 50px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.06);
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 6rem;
+            max-width: 1400px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .k-controls h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+
+        .k-controls p {
+            color: #888;
+            margin-bottom: 3.5rem;
+            font-size: 1.1rem;
+        }
+
+        .k-group {
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .k-group label {
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #aaa;
+        }
+
+        .k-group input[type="color"] {
+            border: none;
+            width: 100%;
+            height: 60px;
+            cursor: pointer;
+            border-radius: 15px;
+            background: #eee;
+        }
+
+        .k-group input[type="range"] {
+            accent-color: var(--primary-blue);
+            height: 8px;
+            border-radius: 4px;
+        }
+
+        .k-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .k-btn {
+            padding: 1.2rem;
+            border: 2px solid #eee;
+            border-radius: 18px;
+            background: transparent;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .k-btn.primary {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        .k-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .k-canvas {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .canvas-wrap {
+            max-width: 500px;
+            width: 100%;
+            padding: 3rem;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.02);
+            animation: rotateFull 80s linear infinite;
+        }
+
+        @keyframes rotateFull {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .k-container {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+            }
+
+            .canvas-wrap {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+
+    <script src="accessibility.js"></script>
+    <script>
+        const petalColorInput = document.getElementById('petalColor');
+        const centerColorInput = document.getElementById('centerColor');
+        const petalCountInput = document.getElementById('petalCount');
+        const petalsG = document.getElementById('petalsG');
+        const flowerCenter = document.getElementById('flowerCenter');
+        const numVal = document.getElementById('numVal');
+
+        function draw() {
+            const count = petalCountInput.value;
+            numVal.innerText = count;
+            const color = petalColorInput.value;
+            flowerCenter.setAttribute('fill', centerColorInput.value);
+            petalsG.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const angle = (i * 360) / count;
+                const p = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+                p.setAttribute("cx", "200"); p.setAttribute("cy", "120");
+                p.setAttribute("rx", "35"); p.setAttribute("ry", "90");
+                p.setAttribute("fill", color);
+                p.setAttribute("transform", `rotate(${angle}, 200, 200)`);
+                petalsG.appendChild(p);
+            }
+        }
+        function randomize() {
+            petalColorInput.value = '#' + Math.floor(Math.random() * 16777215).toString(16);
+            centerColorInput.value = '#' + Math.floor(Math.random() * 16777215).toString(16);
+            petalCountInput.value = Math.floor(Math.random() * 20) + 6;
+            draw();
+        }
+        [petalColorInput, centerColorInput, petalCountInput].forEach(i => i.addEventListener('input', draw));
+        draw();
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

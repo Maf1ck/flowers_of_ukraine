@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зміст | Квіти Перемоги</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <a href="index.html" class="logo">Квіти <span>Перемоги</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="flowers.html" class="active">Зміст</a></li>
+            <li><a href="gallery.html">Галерея</a></li>
+            <li><a href="kaleidoscope.html">Калейдоскоп</a></li>
+        </ul>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <main>
+        <header class="page-header">
+            <h1 class="section-title">Символіка українських квітів</h1>
+            <p class="section-subtitle">Досліджуйте глибини смислів, що закладені в кожну пелюстку наших оберегів.</p>
+        </header>
+
+        <section id="sunflower" class="flower-section">
+            <div class="flower-container">
+                <div class="flower-info animate">
+                    <span class="flower-tag">Символ Сонця</span>
+                    <h2>Соняшник</h2>
+                    <p>Для українців соняшник — один із найулюбленіших символів. Він уособлює Сонце, почуття щирої
+                        вірності та відданості Батьківщині. Навіть у темні часи соняшник завжди знаходить світло, як і
+                        наш народ знаходить шлях до перемоги.</p>
+                    <div class="flower-fact">
+                        <strong>Цікаво знати:</strong> Соняшник повернутий своєю золотою голівкою до сонця, тому його
+                        називають квіткою сонця та символом оптимізму.
+                    </div>
+                </div>
+                <div class="flower-visual animate">
+                    <img src="assets/images/sunflower.jpg" alt="Соняшник">
+                </div>
+            </div>
+        </section>
+
+        <section id="poppy" class="flower-section alt">
+            <div class="flower-container">
+                <div class="flower-visual animate">
+                    <img src="assets/images/poppy.jpg" alt="Мак">
+                </div>
+                <div class="flower-info animate">
+                    <span class="flower-tag">Символ Пам'яті</span>
+                    <h2>Мак</h2>
+                    <p>Червоний мак — це глибокий символ пам'яті про тих, хто віддав життя за рідну землю. Водночас це
+                        колір життя, молодості та жіночої вроди. Вважається, що маки — це кров героїв, яка проросла на
+                        полях після битв.</p>
+                    <div class="flower-fact">
+                        <strong>Цікаво знати:</strong> Мак використовували як оберіг від злих сил. Дівчата вплітали його
+                        у віночок як символ краси.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="viburnum" class="flower-section">
+            <div class="flower-container">
+                <div class="flower-info animate">
+                    <span class="flower-tag">Символ України</span>
+                    <h2>Калина</h2>
+                    <p>Калина — символ рідного краю, батьківської хати та неперервності українського роду. Її червоні
+                        ягоди — як краплі крові, що символізують незламність духу та боротьбу за волю.</p>
+                    <div class="flower-fact">
+                        <strong>Цікаво знати:</strong> Калина є головним образом українського фольклору, оспіваним у
+                        сотнях пісень та легенд.
+                    </div>
+                </div>
+                <div class="flower-visual animate">
+                    <img src="assets/images/gallery1.jpg" alt="Калина">
+                </div>
+            </div>
+        </section>
+
+        <section id="cornflower" class="flower-section alt">
+            <div class="flower-container">
+                <div class="flower-visual animate">
+                    <img src="assets/images/cornflower.jpg" alt="Волошка">
+                </div>
+                <div class="flower-info animate">
+                    <span class="flower-tag">Символ Чистоти</span>
+                    <h2>Волошка</h2>
+                    <p>Ніжна волошка — квітка небесної чистоти та вірності. Її колір нагадує про безкрає українське небо
+                        та очі дитини. У народних традиціях волошка є оберегом від усього злого.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Квіти <span>Перемоги</span></div>
+            <p class="footer-text">© 2026. Конкурсний проект.</p>
+        </div>
+    </footer>
+
+    <style>
+        .page-header {
+            margin-top: 120px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            color: #888;
+            margin-top: 1rem;
+        }
+
+        .flower-section {
+            padding: 10rem 8%;
+        }
+
+        .flower-section.alt {
+            background: #f8fbfd;
+        }
+
+        .flower-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .flower-tag {
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            display: block;
+            margin-bottom: 2rem;
+        }
+
+        .flower-info h2 {
+            font-size: 4.5rem;
+            margin-bottom: 2rem;
+            letter-spacing: -3px;
+            line-height: 1;
+        }
+
+        .flower-info p {
+            font-size: 1.35rem;
+            color: #444;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+
+        .flower-fact {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            border-left: 5px solid var(--primary-yellow);
+            font-size: 1.1rem;
+        }
+
+        .flower-visual img {
+            width: 100%;
+            height: 650px;
+            object-fit: cover;
+            border-radius: 40px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 1000px) {
+            .flower-container {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .flower-section.alt .flower-container {
+                display: flex;
+                flex-direction: column-reverse;
+            }
+
+            .flower-visual img {
+                height: 400px;
+            }
+
+            .flower-info h2 {
+                font-size: 3rem;
+            }
+        }
+    </style>
+    <script src="script.js"></script>
+</body>
+
+</html>
